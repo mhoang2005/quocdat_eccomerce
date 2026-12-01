@@ -54,6 +54,12 @@ The generator also writes `instance/quocdat-sales.xmla`. Supply `-AmoAssembly` i
 
 ## Test the database features
 
+- Run [report_grain_comparison.sql](../sql/sqlserver/report_grain_comparison.sql) in SSMS or with the command below to compare individual sales lines against the monthly Sales Cube at category/platform grain. Set `@month_start` to the first day of the month to inspect (default: November 2026). The final result compares line counts, quantities, and revenue; run the app's `refresh-olap` command first if the cube is stale. The script only reads warehouse data.
+
+  ```powershell
+  sqlcmd -S '.\SQL' -E -C -d QuocDatDWH -b -i '.\sql\sqlserver\report_grain_comparison.sql'
+  ```
+
 - In SSMS, connect to `.\SQL` as **Database Engine**, select `QuocDatDWH`, turn on **Include Actual Execution Plan**, and run [benchmark_snapshot.sql](../sql/sqlserver/benchmark_snapshot.sql). Compare the returned counts and average price, logical reads in **Messages**, and partition information in the final execution plan.
 - In the app, **Admin → ETL** displays sales CDC. A single order operation can create events for the order, lines, and invoice. The SQL Server triggers write to `QuocDatOLTP.dbo.cdc_event` in the same write transaction.
 - The SQL Server security policies filter orders and warehouse rows using the authenticated Flask user's session context. Separate SQL logins need their own database permissions. Database masking applies to SQL principals without `UNMASK`. The app also masks other users’ contacts in Admin → Users.
