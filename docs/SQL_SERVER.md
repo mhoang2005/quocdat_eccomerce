@@ -54,6 +54,8 @@ The generator also writes `instance/quocdat-sales.xmla`. Supply `-AmoAssembly` i
 
 ## Test the database features
 
+- The report examples are collected in [report_demo_queries.sql](../sql/sqlserver/report_demo_queries.sql): SCD Type 2 history (2.2.4), CDC events/checkpoint and the demo order (2.2.5), quarterly Roll-up (3.2.2), and detail/monthly grains (3.2.3). Change `@product_code` and `@order_number` to match your demo. Run the CDC queries before and after incremental ETL to observe the checkpoint advancing. For SSAS by-platform totals (3.2.5), connect to **Analysis Services**, select `QuocDatSales`, and run [Verify-Sales-ByPlatform.mdx](../ssas/Verify-Sales-ByPlatform.mdx); [Verify-Sales.mdx](../ssas/Verify-Sales.mdx) checks the grand total.
+
 - Run [report_grain_comparison.sql](../sql/sqlserver/report_grain_comparison.sql) in SSMS or with the command below to compare individual sales lines against the monthly Sales Cube at category/platform grain. Set `@month_start` to the first day of the month to inspect (default: November 2026). The final result compares line counts, quantities, and revenue; run the app's `refresh-olap` command first if the cube is stale. The script only reads warehouse data.
 
   ```powershell

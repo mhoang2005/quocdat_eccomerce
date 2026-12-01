@@ -1,0 +1,7 @@
+-- Section 3.2.5 / Figure 3.13: connect to Analysis Services,
+-- select database QuocDatSales, and run as MDX (not Database Engine SQL).
+SELECT { [Measures].[Order Count], [Measures].[Units Sold],
+         [Measures].[Net Revenue],
+         [Measures].[Average Selling Price] } ON COLUMNS,
+       [Platform].[Platform].Members ON ROWS
+FROM [Sales];
